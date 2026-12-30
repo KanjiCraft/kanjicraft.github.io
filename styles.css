@@ -1,5 +1,5 @@
 :root {
-  --bg: #fafafa;
+  --bg: #fcfbf9;
   --surface: #ffffff;
   --text: #111827;
   --muted: #6b7280;
@@ -7,8 +7,10 @@
   --accent: #dc2626;
   --accent-soft: #fef2f2;
   --primary: #1f2937;
-  --radius: 14px;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --blue: #2563eb;
+  --blue-hover: #1d4ed8;
+  --radius: 16px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
   --shadow-hover: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
 }
 
@@ -42,7 +44,7 @@ body {
 }
 
 .header-inner {
-  max-width: 1040px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0.9rem 1.5rem;
   display: flex;
@@ -96,14 +98,14 @@ body {
 
 /* Main container */
 .container {
-  max-width: 1040px;
+  max-width: 1120px;
   width: 100%;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem 4rem;
+  padding: 2.25rem 1.5rem 4rem;
   flex: 1;
 }
 
-/* Hero */
+/* Hero (Homepage) */
 .hero {
   text-align: center;
   max-width: 640px;
@@ -197,6 +199,8 @@ body {
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
   transition: background 0.15s ease;
 }
 
@@ -211,7 +215,7 @@ body {
   gap: 0.5rem;
   font-size: 0.88rem;
   color: var(--muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .breadcrumb a {
@@ -223,75 +227,311 @@ body {
   color: var(--text);
 }
 
+.breadcrumb .current {
+  color: var(--text);
+  font-weight: 500;
+}
+
 .page-header {
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
 }
 
 .page-header h1 {
-  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-size: clamp(1.85rem, 3.5vw, 2.3rem);
   font-weight: 800;
   letter-spacing: -0.025em;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.9rem;
 }
 
-.page-header p {
-  color: var(--muted);
+.page-subtitle {
+  color: #4b5563;
   font-size: 1rem;
-  max-width: 640px;
-}
-
-/* Kana list rows & cards */
-.kana-section {
-  margin-bottom: 2.25rem;
-}
-
-.kana-row-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  margin-bottom: 0.85rem;
-}
-
-.kana-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
-  gap: 0.85rem;
-}
-
-.kana-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.15rem 0.75rem;
+  max-width: 720px;
+  margin: 0 auto;
   text-align: center;
-  box-shadow: var(--shadow);
-  cursor: pointer;
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-  user-select: none;
 }
 
-.kana-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: var(--shadow-hover);
+/* Group card container (matches reference layout) */
+.kana-group-card {
+  background: var(--surface);
+  border: 1px solid #eceae4;
+  border-radius: var(--radius);
+  padding: 1.75rem 1.75rem 1.65rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.kana-group-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.kana-group-grid.count-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+/* Individual kana stroke card */
+.kana-stroke-card {
+  background: var(--surface);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.25rem 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kana-stroke-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.kana-head {
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0.95rem;
+  width: 100%;
+}
+
+.kana-head:hover .kana-char {
+  color: var(--accent);
 }
 
 .kana-char {
   display: block;
-  font-size: 2.4rem;
-  font-weight: 600;
-  line-height: 1.2;
-  margin-bottom: 0.35rem;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.15;
   color: var(--text);
+  transition: color 0.15s ease;
 }
 
 .kana-romaji {
   display: block;
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 500;
+  color: #374151;
+  margin-top: 0.25rem;
+}
+
+/* Progressive stroke-order boxes stacked cleanly */
+.stroke-steps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.stroke-box {
+  width: 80px;
+  height: 80px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  position: relative;
+  margin-top: -1px;
+}
+
+.stroke-box:first-child {
+  margin-top: 0;
+}
+
+.stroke-box svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stroke-count {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
   color: var(--muted);
+  text-align: center;
+}
+
+/* Group practice button */
+.group-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.65rem;
+}
+
+.practice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.72rem 1.45rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.practice-btn:hover {
+  background: var(--blue-hover);
+}
+
+.practice-btn:active {
+  transform: scale(0.99);
+}
+
+/* Practice Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 440px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+}
+
+.modal-close:hover {
+  color: var(--text);
+}
+
+.practice-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.practice-tab {
+  min-width: 48px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 1.35rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+  transition: all 0.14s ease;
+}
+
+.practice-tab.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.practice-meta {
+  text-align: center;
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.practice-meta strong {
+  color: var(--text);
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto 1rem;
+  border: 2px solid #d1d5db;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.canvas-guide {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.canvas-wrap canvas {
+  position: relative;
+  display: block;
+  width: 260px;
+  height: 260px;
+  cursor: crosshair;
+  z-index: 2;
+}
+
+.practice-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.ctrl-btn {
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ctrl-btn:hover {
+  background: #f3f4f6;
+}
+
+.ctrl-btn.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.ctrl-btn.primary:hover {
+  background: var(--blue-hover);
 }
 
 /* Footer */
@@ -301,5 +541,37 @@ body {
   padding: 1.5rem;
   text-align: center;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .kana-group-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .kana-group-card {
+    padding: 1.15rem 1rem 1.25rem;
+  }
+
+  .kana-group-grid,
+  .kana-group-grid.count-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .stroke-box {
+    width: 72px;
+    height: 72px;
+  }
 }
