@@ -874,6 +874,285 @@ body {
   margin-top: 0.15rem;
 }
 
+/* N5 Kanji & Vocabulary Pages */
+.kanji-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.kanji-detail-card {
+  background: var(--surface);
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.kanji-detail-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.kanji-detail-left .kana-head {
+  margin-bottom: 0.65rem;
+}
+
+.kanji-detail-left .kana-char {
+  font-size: 3.5rem;
+}
+
+.kanji-detail-left .kana-romaji {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.kanji-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.kanji-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.meta-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.meta-pill.jlpt {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.readings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.reading-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+}
+
+.reading-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.reading-val {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.reading-romaji {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.kanji-tip {
+  font-size: 0.92rem;
+  color: #374151;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+}
+
+.kanji-stroke-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 0.25rem;
+}
+
+.kanji-stroke-row .stroke-box {
+  width: 68px;
+  height: 68px;
+  margin-top: 0;
+  margin-left: -1px;
+}
+
+.kanji-stroke-row .stroke-box:first-child {
+  margin-left: 0;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.vocab-card {
+  background: var(--surface);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vocab-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--shadow-hover);
+}
+
+.vocab-head {
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.vocab-head:hover .vocab-word {
+  color: var(--accent);
+}
+
+.vocab-word {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  transition: color 0.15s ease;
+}
+
+.vocab-reading {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.vocab-meaning {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.reading-type {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.5rem;
+  border-radius: 5px;
+  margin-right: 0.35rem;
+}
+
+.reading-type.on {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.reading-type.kun {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.reading-type.special {
+  background: #fae8ff;
+  color: #86198f;
+}
+
+.vocab-explain {
+  font-size: 0.88rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.vocab-example {
+  margin-top: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.14s ease;
+}
+
+.vocab-example:hover {
+  border-color: var(--accent);
+}
+
+.vocab-ex-jp {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.vocab-ex-en {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.next-step-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.75rem;
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+
+.next-step-banner h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.next-step-banner p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .kanji-detail-card {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .readings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .advanced-grid {

@@ -372,14 +372,15 @@
 
         const groupItems = Array.from(
           card.querySelectorAll(
-            ".kana-stroke-card[data-kana], .sound-card[data-kana], .example-card[data-kana]"
+            ".kana-stroke-card[data-kana], .sound-card[data-kana], .example-card[data-kana], .vocab-card[data-kana]"
           )
         ).map((el) => ({
           kana: el.getAttribute("data-kana"),
           romaji:
-            el.querySelector(".kana-romaji, .sound-romaji, .example-romaji")?.textContent.trim() ||
+            el.querySelector(".kana-romaji, .sound-romaji, .example-romaji, .vocab-reading")?.textContent.trim() ||
             "",
-          meaning: el.querySelector(".example-meaning")?.textContent.trim() || "",
+          meaning:
+            el.querySelector(".example-meaning, .vocab-meaning")?.textContent.trim() || "",
         }));
 
         if (groupItems.length) {
@@ -394,11 +395,11 @@
   }
 
   function setupAudioCards() {
-    const audioCards = document.querySelectorAll(".audio-card[data-kana]");
+    const audioCards = document.querySelectorAll(".audio-card[data-kana], [data-say]");
     audioCards.forEach((card) => {
       card.setAttribute("title", "Click to hear pronunciation");
       card.addEventListener("click", () => {
-        speakKana(card.getAttribute("data-kana"));
+        speakKana(card.getAttribute("data-say") || card.getAttribute("data-kana"));
       });
     });
   }
