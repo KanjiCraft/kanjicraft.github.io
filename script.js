@@ -343,10 +343,249 @@
     });
   }
 
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function setupQuizModal() {
+    const buttons = document.querySelectorAll(".quiz-btn");
+    if (!buttons.length) return;
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "modal-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.innerHTML = `
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title">Practice Quiz</div>
+          <button type="button" class="modal-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-progress">
+            <span class="quiz-step"></span>
+            <span class="quiz-score"></span>
+          </div>
+          <div class="quiz-bar"><div class="quiz-bar-fill"></div></div>
+          <div class="quiz-prompt-box">
+            <span class="quiz-kana jp"></span>
+            <button type="button" class="ctrl-btn" data-quiz="listen">Listen</button>
+          </div>
+          <div class="quiz-options"></div>
+          <div class="quiz-feedback"></div>
+          <div class="practice-controls">
+            <button type="button" class="ctrl-btn primary" data-quiz="next" style="display:none">Next &rarr;</button>
+          </div>
+        </div>
+        <div class="quiz-summary" style="display:none">
+          <div class="quiz-score-big"></div>
+          <p class="quiz-summary-text"></p>
+          <div class="practice-controls">
+            <button type="button" class="ctrl-btn primary" data-quiz="restart">Practice Again</button>
+            <button type="button" class="ctrl-btn" data-quiz="close">Done</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const titleEl = backdrop.querySelector(".modal-title");
+    const bodyEl = backdrop.querySelector(".quiz-body");
+    const summaryEl = backdrop.querySelector(".quiz-summary");
+    const stepEl = backdrop.querySelector(".quiz-step");
+    const scoreEl = backdrop.querySelector(".quiz-score");
+    const barFill = backdrop.querySelector(".quiz-bar-fill");
+    const kanaEl = backdrop.querySelector(".quiz-kana");
+    const optionsEl = backdrop.querySelector(".quiz-options");
+    const feedbackEl = backdrop.querySelector(".quiz-feedback");
+    const nextBtn = backdrop.querySelector('[data-quiz="next"]');
+    const scoreBigEl = backdrop.querySelector(".quiz-score-big");
+    const summaryTextEl = backdrop.querySelector(".quiz-summary-text");
+
+    let pool = [];
+    let questions = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    function buildQuestions(items) {
+      const shuffled = shuffle(items);
+      return shuffled.slice(0, Math.min(10, shuffled.length));
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIdx];
+      if (!q) return showSummary();
+
+      answered = false;
+      nextBtn.style.display = "none";
+      feedbackEl.textContent = "";
+      feedbackEl.className = "quiz-feedback";
+
+      stepEl.textContent = `Question ${currentIdx + 1} of ${questions.length}`;
+      scoreEl.textContent = `Score: ${score}/${currentIdx}`;
+      barFill.style.width = `${(currentIdx / questions.length) * 100}%`;
+
+      kanaEl.textContent = q.kana;
+      kanaEl.classList.toggle("word", q.kana.length > 2);
+
+      // Build up to 4 unique romaji choices
+      const distractors = shuffle(
+        pool.filter((item) => item.romaji !== q.romaji)
+      );
+      const uniqueDistractors = [];
+      const seen = new Set([q.romaji]);
+      for (const d of distractors) {
+        if (!seen.has(d.romaji)) {
+          seen.add(d.romaji);
+          uniqueDistractors.push(d);
+        }
+        if (uniqueDistractors.length === 3) break;
+      }
+
+      const choices = shuffle([q, ...uniqueDistractors]);
+      optionsEl.innerHTML = "";
+      choices.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt";
+        btn.textContent = choice.romaji;
+        btn.addEventListener("click", () => handleAnswer(btn, choice, q));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(btn, choice, q) {
+      if (answered) return;
+      answered = true;
+
+      const allBtns = optionsEl.querySelectorAll(".quiz-opt");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === q.romaji) {
+          b.classList.add("correct");
+        }
+      });
+
+      const meaningNote = q.meaning ? ` (${q.meaning})` : "";
+      if (choice.romaji === q.romaji) {
+        score += 1;
+        feedbackEl.textContent = `Correct! ${q.kana} = ${q.romaji}${meaningNote}`;
+        feedbackEl.className = "quiz-feedback good";
+      } else {
+        btn.classList.add("wrong");
+        feedbackEl.textContent = `Answer: ${q.kana} = ${q.romaji}${meaningNote}`;
+        feedbackEl.className = "quiz-feedback bad";
+      }
+
+      scoreEl.textContent = `Score: ${score}/${currentIdx + 1}`;
+      barFill.style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+      speakKana(q.kana);
+
+      nextBtn.textContent =
+        currentIdx + 1 === questions.length ? "See Results →" : "Next →";
+      nextBtn.style.display = "inline-flex";
+    }
+
+    function showSummary() {
+      bodyEl.style.display = "none";
+      summaryEl.style.display = "block";
+      const pct = Math.round((score / questions.length) * 100);
+      scoreBigEl.textContent = `${score} / ${questions.length}`;
+      summaryTextEl.textContent =
+        pct === 100
+          ? "Perfect score! Great job."
+          : `You got ${pct}% right. Keep practicing to master them all!`;
+    }
+
+    function startQuiz(title, items) {
+      pool = items;
+      questions = buildQuestions(pool);
+      currentIdx = 0;
+      score = 0;
+      titleEl.textContent = title ? `Practice: ${title}` : "Practice Quiz";
+      bodyEl.style.display = "block";
+      summaryEl.style.display = "none";
+      renderQuestion();
+      backdrop.classList.add("open");
+    }
+
+    function closeQuiz() {
+      backdrop.classList.remove("open");
+    }
+
+    backdrop.querySelector(".modal-close").addEventListener("click", closeQuiz);
+    backdrop.querySelector('[data-quiz="close"]').addEventListener("click", closeQuiz);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeQuiz();
+    });
+
+    backdrop.querySelector('[data-quiz="listen"]').addEventListener("click", () => {
+      const q = questions[currentIdx];
+      if (q) speakKana(q.kana);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentIdx += 1;
+      renderQuestion();
+    });
+
+    backdrop.querySelector('[data-quiz="restart"]').addEventListener("click", () => {
+      questions = buildQuestions(pool);
+      currentIdx = 0;
+      score = 0;
+      bodyEl.style.display = "block";
+      summaryEl.style.display = "none";
+      renderQuestion();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!backdrop.classList.contains("open")) return;
+      if (e.key === "Escape") closeQuiz();
+      if (e.key === "Enter" && answered && bodyEl.style.display !== "none") {
+        currentIdx += 1;
+        renderQuestion();
+      }
+    });
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const block = btn.closest(".sound-block");
+        if (!block) return;
+        const headingEl = block.querySelector(".sound-block-title");
+        const title = headingEl
+          ? headingEl.childNodes[0].textContent.trim()
+          : "Practice Quiz";
+
+        const items = Array.from(
+          block.querySelectorAll(".sound-card[data-kana], .example-card[data-kana]")
+        ).map((el) => {
+          const romajiEl = el.querySelector(".sound-romaji, .example-romaji");
+          const meaningEl = el.querySelector(".example-meaning");
+          return {
+            kana: el.getAttribute("data-kana"),
+            romaji: romajiEl ? romajiEl.textContent.trim() : "",
+            meaning: meaningEl ? meaningEl.textContent.trim() : "",
+          };
+        });
+
+        if (items.length >= 2) {
+          startQuiz(title, items);
+        }
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     renderStrokeCards();
     setupPracticeModal();
     setupAudioCards();
     setupScriptFilter();
+    setupQuizModal();
   });
 })();
