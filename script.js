@@ -316,8 +316,37 @@
     });
   }
 
+  function setupAudioCards() {
+    const audioCards = document.querySelectorAll(".audio-card[data-kana]");
+    audioCards.forEach((card) => {
+      card.setAttribute("title", "Click to hear pronunciation");
+      card.addEventListener("click", () => {
+        speakKana(card.getAttribute("data-kana"));
+      });
+    });
+  }
+
+  function setupScriptFilter() {
+    const pills = document.querySelectorAll(".filter-pill[data-filter]");
+    const blocks = document.querySelectorAll(".sound-block[data-script]");
+    if (!pills.length || !blocks.length) return;
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const filter = pill.getAttribute("data-filter");
+        pills.forEach((p) => p.classList.toggle("active", p === pill));
+        blocks.forEach((block) => {
+          const script = block.getAttribute("data-script");
+          block.classList.toggle("hidden", filter !== "all" && script !== filter);
+        });
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     renderStrokeCards();
     setupPracticeModal();
+    setupAudioCards();
+    setupScriptFilter();
   });
 })();

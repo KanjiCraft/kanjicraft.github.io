@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sokuon | KanjiCraft</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark jp">字</span>
+        <span>KanjiCraft</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="hiragana.html">Hiragana</a>
+        <a href="katakana.html">Katakana</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span class="current">Sokuon</span>
+    </nav>
+
+    <header class="page-header">
+      <h1>Sokuon (促音)</h1>
+      <p class="page-subtitle">A small <strong>っ</strong> (hiragana) or <strong>ッ</strong> (katakana) marks a brief one-beat pause that doubles the consonant sound of the kana right after it. Click any example word to hear the difference.</p>
+    </header>
+
+    <div class="info-box">
+      <strong>How it works:</strong> In romaji, the following consonant is doubled &mdash; e.g., <em>k</em> &rarr; <strong>kk</strong> (がっこう <em>ga<strong>kk</strong>ou</em>), <em>t</em> &rarr; <strong>tt</strong> (きって <em>ki<strong>tt</strong>e</em>), <em>s</em> &rarr; <strong>ss</strong> (ざっし <em>za<strong>ss</strong>hi</em>), <em>p</em> &rarr; <strong>pp</strong> (いっぱい <em>i<strong>pp</strong>ai</em>). Before <em>ch</em>, it is written <strong>tch</strong> (e.g., キッチン <em>ki<strong>tch</strong>in</em>).
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-item audio-card" data-kana="つ">
+          <span class="compare-char jp">つ</span>
+          <span class="compare-label">Regular: <strong>tsu</strong></span>
+        </div>
+        <span class="compare-vs">vs</span>
+        <div class="compare-item">
+          <span class="compare-char small jp">っ</span>
+          <span class="compare-label">Small っ: <strong>pause</strong></span>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="compare-item audio-card" data-kana="ツ">
+          <span class="compare-char jp">ツ</span>
+          <span class="compare-label">Regular: <strong>tsu</strong></span>
+        </div>
+        <span class="compare-vs">vs</span>
+        <div class="compare-item">
+          <span class="compare-char small jp">ッ</span>
+          <span class="compare-label">Small ッ: <strong>pause</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="script-filter" role="tablist" aria-label="Filter by script">
+      <button type="button" class="filter-pill active" data-filter="all">All</button>
+      <button type="button" class="filter-pill" data-filter="hiragana">Hiragana</button>
+      <button type="button" class="filter-pill" data-filter="katakana">Katakana</button>
+    </div>
+
+    <section class="kana-group-card sound-block" data-script="hiragana">
+      <h2 class="sound-block-title">Hiragana Examples <span class="sound-block-badge">っ Small Tsu</span></h2>
+      <div class="example-grid">
+        <div class="example-card audio-card" data-kana="きって"><span class="example-word jp">き<span class="hl">っ</span>て</span><span class="example-romaji">ki<strong>tt</strong>e</span><span class="example-meaning">postage stamp</span></div>
+        <div class="example-card audio-card" data-kana="がっこう"><span class="example-word jp">が<span class="hl">っ</span>こう</span><span class="example-romaji">ga<strong>kk</strong>ou</span><span class="example-meaning">school</span></div>
+        <div class="example-card audio-card" data-kana="ざっし"><span class="example-word jp">ざ<span class="hl">っ</span>し</span><span class="example-romaji">za<strong>ss</strong>hi</span><span class="example-meaning">magazine</span></div>
+        <div class="example-card audio-card" data-kana="いっぱい"><span class="example-word jp">い<span class="hl">っ</span>ぱい</span><span class="example-romaji">i<strong>pp</strong>ai</span><span class="example-meaning">a lot / full</span></div>
+        <div class="example-card audio-card" data-kana="ちょっと"><span class="example-word jp">ちょ<span class="hl">っ</span>と</span><span class="example-romaji">cho<strong>tt</strong>o</span><span class="example-meaning">a little</span></div>
+        <div class="example-card audio-card" data-kana="まって"><span class="example-word jp">ま<span class="hl">っ</span>て</span><span class="example-romaji">ma<strong>tt</strong>e</span><span class="example-meaning">wait!</span></div>
+        <div class="example-card audio-card" data-kana="にっき"><span class="example-word jp">に<span class="hl">っ</span>き</span><span class="example-romaji">ni<strong>kk</strong>i</span><span class="example-meaning">diary</span></div>
+        <div class="example-card audio-card" data-kana="けっこん"><span class="example-word jp">け<span class="hl">っ</span>こん</span><span class="example-romaji">ke<strong>kk</strong>on</span><span class="example-meaning">marriage</span></div>
+      </div>
+    </section>
+
+    <section class="kana-group-card sound-block" data-script="katakana">
+      <h2 class="sound-block-title">Katakana Examples <span class="sound-block-badge">ッ Small Tsu</span></h2>
+      <div class="example-grid">
+        <div class="example-card audio-card" data-kana="カップ"><span class="example-word jp">カ<span class="hl">ッ</span>プ</span><span class="example-romaji">ka<strong>pp</strong>u</span><span class="example-meaning">cup</span></div>
+        <div class="example-card audio-card" data-kana="ベッド"><span class="example-word jp">ベ<span class="hl">ッ</span>ド</span><span class="example-romaji">be<strong>dd</strong>o</span><span class="example-meaning">bed</span></div>
+        <div class="example-card audio-card" data-kana="バッグ"><span class="example-word jp">バ<span class="hl">ッ</span>グ</span><span class="example-romaji">ba<strong>gg</strong>u</span><span class="example-meaning">bag</span></div>
+        <div class="example-card audio-card" data-kana="キッチン"><span class="example-word jp">キ<span class="hl">ッ</span>チン</span><span class="example-romaji">ki<strong>tch</strong>in</span><span class="example-meaning">kitchen</span></div>
+        <div class="example-card audio-card" data-kana="ロケット"><span class="example-word jp">ロケ<span class="hl">ッ</span>ト</span><span class="example-romaji">roke<strong>tt</strong>o</span><span class="example-meaning">rocket</span></div>
+        <div class="example-card audio-card" data-kana="チケット"><span class="example-word jp">チケ<span class="hl">ッ</span>ト</span><span class="example-romaji">chike<strong>tt</strong>o</span><span class="example-meaning">ticket</span></div>
+        <div class="example-card audio-card" data-kana="サッカー"><span class="example-word jp">サ<span class="hl">ッ</span>カー</span><span class="example-romaji">sa<strong>kk</strong>aa</span><span class="example-meaning">soccer</span></div>
+        <div class="example-card audio-card" data-kana="レッスン"><span class="example-word jp">レ<span class="hl">ッ</span>スン</span><span class="example-romaji">re<strong>ss</strong>un</span><span class="example-meaning">lesson</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 <a href="https://github.com/rank-coder" target="_blank" rel="noopener">Nafee Alif</a>. Stroke order data from <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a> (CC BY-SA 3.0).</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

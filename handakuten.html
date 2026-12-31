@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handakuten | KanjiCraft</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark jp">字</span>
+        <span>KanjiCraft</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="hiragana.html">Hiragana</a>
+        <a href="katakana.html">Katakana</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span class="current">Handakuten</span>
+    </nav>
+
+    <header class="page-header">
+      <h1>Handakuten (半濁点)</h1>
+      <p class="page-subtitle">A small circle (<strong>゜</strong>, called <em>maru</em>) placed at the top-right corner of the H-row kana transforms them into crisp P-sounds. Click any card or word to hear its pronunciation.</p>
+    </header>
+
+    <div class="script-filter" role="tablist" aria-label="Filter by script">
+      <button type="button" class="filter-pill active" data-filter="all">All</button>
+      <button type="button" class="filter-pill" data-filter="hiragana">Hiragana</button>
+      <button type="button" class="filter-pill" data-filter="katakana">Katakana</button>
+    </div>
+
+    <section class="kana-group-card sound-block" data-script="hiragana">
+      <h2 class="sound-block-title">Hiragana Handakuten <span class="sound-block-badge">5 Sounds</span></h2>
+      <div class="sound-row">
+        <h3 class="sound-row-label">Pa-Row (H &rarr; P)</h3>
+        <div class="sound-grid">
+          <div class="sound-card audio-card" data-kana="ぱ"><span class="sound-kana jp">ぱ</span><span class="sound-romaji">pa</span><span class="sound-hint jp">は &rarr; ぱ</span></div>
+          <div class="sound-card audio-card" data-kana="ぴ"><span class="sound-kana jp">ぴ</span><span class="sound-romaji">pi</span><span class="sound-hint jp">ひ &rarr; ぴ</span></div>
+          <div class="sound-card audio-card" data-kana="ぷ"><span class="sound-kana jp">ぷ</span><span class="sound-romaji">pu</span><span class="sound-hint jp">ふ &rarr; ぷ</span></div>
+          <div class="sound-card audio-card" data-kana="ぺ"><span class="sound-kana jp">ぺ</span><span class="sound-romaji">pe</span><span class="sound-hint jp">へ &rarr; ぺ</span></div>
+          <div class="sound-card audio-card" data-kana="ぽ"><span class="sound-kana jp">ぽ</span><span class="sound-romaji">po</span><span class="sound-hint jp">ほ &rarr; ぽ</span></div>
+        </div>
+      </div>
+
+      <div class="sound-row">
+        <h3 class="sound-row-label">Example Words</h3>
+        <div class="example-grid">
+          <div class="example-card audio-card" data-kana="いっぱい"><span class="example-word jp">いっ<span class="hl">ぱ</span>い</span><span class="example-romaji">ip<strong>pa</strong>i</span><span class="example-meaning">a lot / full</span></div>
+          <div class="example-card audio-card" data-kana="えんぴつ"><span class="example-word jp">えん<span class="hl">ぴ</span>つ</span><span class="example-romaji">en<strong>pi</strong>tsu</span><span class="example-meaning">pencil</span></div>
+          <div class="example-card audio-card" data-kana="てんぷら"><span class="example-word jp">てん<span class="hl">ぷ</span>ら</span><span class="example-romaji">ten<strong>pu</strong>ra</span><span class="example-meaning">tempura</span></div>
+          <div class="example-card audio-card" data-kana="さんぽ"><span class="example-word jp">さん<span class="hl">ぽ</span></span><span class="example-romaji">san<strong>po</strong></span><span class="example-meaning">a walk / stroll</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kana-group-card sound-block" data-script="katakana">
+      <h2 class="sound-block-title">Katakana Handakuten <span class="sound-block-badge">5 Sounds</span></h2>
+      <div class="sound-row">
+        <h3 class="sound-row-label">Pa-Row (H &rarr; P)</h3>
+        <div class="sound-grid">
+          <div class="sound-card audio-card" data-kana="パ"><span class="sound-kana jp">パ</span><span class="sound-romaji">pa</span><span class="sound-hint jp">ハ &rarr; パ</span></div>
+          <div class="sound-card audio-card" data-kana="ピ"><span class="sound-kana jp">ピ</span><span class="sound-romaji">pi</span><span class="sound-hint jp">ヒ &rarr; ピ</span></div>
+          <div class="sound-card audio-card" data-kana="プ"><span class="sound-kana jp">プ</span><span class="sound-romaji">pu</span><span class="sound-hint jp">フ &rarr; プ</span></div>
+          <div class="sound-card audio-card" data-kana="ペ"><span class="sound-kana jp">ペ</span><span class="sound-romaji">pe</span><span class="sound-hint jp">ヘ &rarr; ペ</span></div>
+          <div class="sound-card audio-card" data-kana="ポ"><span class="sound-kana jp">ポ</span><span class="sound-romaji">po</span><span class="sound-hint jp">ホ &rarr; ポ</span></div>
+        </div>
+      </div>
+
+      <div class="sound-row">
+        <h3 class="sound-row-label">Example Words</h3>
+        <div class="example-grid">
+          <div class="example-card audio-card" data-kana="パン"><span class="example-word jp"><span class="hl">パ</span>ン</span><span class="example-romaji"><strong>pa</strong>n</span><span class="example-meaning">bread</span></div>
+          <div class="example-card audio-card" data-kana="ピアノ"><span class="example-word jp"><span class="hl">ピ</span>アノ</span><span class="example-romaji"><strong>pi</strong>ano</span><span class="example-meaning">piano</span></div>
+          <div class="example-card audio-card" data-kana="ペン"><span class="example-word jp"><span class="hl">ペ</span>ン</span><span class="example-romaji"><strong>pe</strong>n</span><span class="example-meaning">pen</span></div>
+          <div class="example-card audio-card" data-kana="ポスト"><span class="example-word jp"><span class="hl">ポ</span>スト</span><span class="example-romaji"><strong>po</strong>suto</span><span class="example-meaning">mailbox</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 <a href="https://github.com/rank-coder" target="_blank" rel="noopener">Nafee Alif</a>. Stroke order data from <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a> (CC BY-SA 3.0).</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
