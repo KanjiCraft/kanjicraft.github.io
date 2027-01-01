@@ -1,10 +1,21 @@
 # Taught Vocabulary Tracker
 
-This file tracks every vocabulary word currently taught in **KanjiCraft** (plus any removed items) so future quizzes only test words that learners have actually studied.
+> **AI Agent Rule:** Always read this file (and `TAUGHT_KANJI.md`) before creating or editing any lesson, example sentence, or quiz. **Quizzes and review drills for Lesson N may only include vocabulary introduced up to Lesson N** (never later lessons or removed items).
+
+## Lesson Sequence & Cumulative Known Vocabulary
+
+| # | Lesson | File | New Words | Cumulative Total |
+|---|--------|------|-----------|------------------|
+| 1 | Hiragana & Katakana | `hiragana.html`, `katakana.html` | 0 | 0 |
+| 2 | Dakuten, Handakuten, Yoon, Sokuon | `dakuten.html`, `handakuten.html`, `yoon.html`, `sokuon.html` | 0 *(illustrative examples only)* | 0 |
+| 3 | Basic N5 Vocabulary — Lesson 1 | `n5-basic-vocab.html` | 10 *(kana only)* | 10 |
+| 4 | N5 Kanji — Part 1 | `n5-kanji-1.html` | 0 *(kanji lesson)* | 10 |
+| 5 | N5 Kanji-Related Vocabulary — Part 1 | `n5-vocab-1.html` | 13 | 23 |
+| 6 | Numbers 1 to 10 | `numbers-1-10.html` | 10 *(kana only)* | 33 |
 
 ## Currently Taught Vocabulary (33 total)
 
-### Basic N5 Vocabulary — Lesson 1 (`n5-basic-vocab.html`, 10 words, kana only)
+### Lesson 3 — Basic N5 Vocabulary — Lesson 1 (`n5-basic-vocab.html`, 10 words, kana only)
 
 | Word | Script | Romaji | Meaning | Status |
 |------|--------|--------|---------|--------|
@@ -19,7 +30,7 @@ This file tracks every vocabulary word currently taught in **KanjiCraft** (plus 
 | トイレ | Katakana | toire | Restroom / Toilet | Taught |
 | スマホ | Katakana | sumaho | Smartphone | Taught |
 
-### N5 Kanji-Related Vocabulary — Part 1 (`n5-vocab-1.html`, 13 words)
+### Lesson 5 — N5 Kanji-Related Vocabulary — Part 1 (`n5-vocab-1.html`, 13 words)
 
 | Word | Reading | Romaji | Meaning | Related Kanji | Status |
 |------|---------|--------|---------|---------------|--------|
@@ -37,7 +48,7 @@ This file tracks every vocabulary word currently taught in **KanjiCraft** (plus 
 | 日本 | にほん | nihon | Japan | 日 | Taught |
 | 今日 | きょう | kyou | Today | 日 | Taught |
 
-### Numbers 1 to 10 (`numbers-1-10.html`, 10 words, kana only)
+### Lesson 6 — Numbers 1 to 10 (`numbers-1-10.html`, 10 words, kana only)
 
 | Word | Alt Reading | Romaji | Meaning | Status |
 |------|-------------|--------|---------|--------|
@@ -54,11 +65,11 @@ This file tracks every vocabulary word currently taught in **KanjiCraft** (plus 
 
 ## Removed Vocabulary (0 total)
 
-| Word | Reading | Meaning | Previously In | Reason / Note |
-|------|---------|---------|---------------|---------------|
-| *(none yet)* | — | — | — | Log removed words here so quizzes exclude them. |
+| Word | Reading | Meaning | Previously In | Removed On | Reason / Note |
+|------|---------|---------|---------------|------------|---------------|
+| *(none yet)* | — | — | — | — | Log removed words here so quizzes exclude them. |
 
-## Quiz Notes
+## Maintenance Rule
 
-- Only draw quiz questions from **Currently Taught Vocabulary**.
-- **Numbers 1 to 10** words are strictly kana-only — do **not** display number kanji `四`–`十` in quizzes until they are reintroduced in `TAUGHT_KANJI.md`.
+- Whenever vocabulary is added, renamed, or removed in any lesson, update the **Lesson Sequence**, **Currently Taught Vocabulary**, and **Removed Vocabulary** tables here.
+- Never display untaught kanji inside a quiz (check `TAUGHT_KANJI.md` first). For example, `Numbers 1 to 10` words must stay in hiragana until `四`–`十` are taught.
