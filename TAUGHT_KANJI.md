@@ -1,24 +1,29 @@
 # Taught Kanji Tracker
 
-This file tracks every kanji officially introduced in **KanjiCraft** so later lessons always know which kanji learners have already studied.
+This file tracks every kanji taught in **KanjiCraft** as well as any kanji that have been removed from active lessons.
 
-## Introduced Kanji (12 total)
+## Currently Taught Kanji (5 total)
 
-| Lesson | Kanji | Meaning | Added In |
-|--------|-------|---------|----------|
-| N5 Kanji — Part 1 | 一 | one | `n5-kanji-1.html` |
-| N5 Kanji — Part 1 | 二 | two | `n5-kanji-1.html` |
-| N5 Kanji — Part 1 | 三 | three | `n5-kanji-1.html` |
-| N5 Kanji — Part 1 | 人 | person | `n5-kanji-1.html` |
-| N5 Kanji — Part 1 | 日 | day / sun | `n5-kanji-1.html` |
-| Numbers 1 to 10 | 四 | four | `numbers-1-10.html` |
-| Numbers 1 to 10 | 五 | five | `numbers-1-10.html` |
-| Numbers 1 to 10 | 六 | six | `numbers-1-10.html` |
-| Numbers 1 to 10 | 七 | seven | `numbers-1-10.html` |
-| Numbers 1 to 10 | 八 | eight | `numbers-1-10.html` |
-| Numbers 1 to 10 | 九 | nine | `numbers-1-10.html` |
-| Numbers 1 to 10 | 十 | ten | `numbers-1-10.html` |
+| Kanji | Meaning | Status | Lesson | File |
+|-------|---------|--------|--------|------|
+| 一 | one | Taught | N5 Kanji — Part 1 | `n5-kanji-1.html` |
+| 二 | two | Taught | N5 Kanji — Part 1 | `n5-kanji-1.html` |
+| 三 | three | Taught | N5 Kanji — Part 1 | `n5-kanji-1.html` |
+| 人 | person | Taught | N5 Kanji — Part 1 | `n5-kanji-1.html` |
+| 日 | day / sun | Taught | N5 Kanji — Part 1 | `n5-kanji-1.html` |
+
+## Removed / Deferred Kanji (7 total)
+
+| Kanji | Meaning | Status | Previously In | Reason / Note |
+|-------|---------|--------|---------------|---------------|
+| 四 | four | Removed | `numbers-1-10.html` | Removed on 2027-01-01 when Numbers 1 to 10 was made kanji-free. Reintroduce in a future N5 Kanji lesson. |
+| 五 | five | Removed | `numbers-1-10.html` | Removed on 2027-01-01 when Numbers 1 to 10 was made kanji-free. Reintroduce in a future N5 Kanji lesson. |
+| 六 | six | Removed | `numbers-1-10.html` | Removed on 2027-01-01 when Numbers 1 to 10 was made kanji-free. Reintroduce in a future N5 Kanji lesson. |
+| 七 | seven | Removed | `numbers-1-10.html` | Removed on 2027-01-01 when Numbers 1 to 10 was made kanji-free. Reintroduce in a future N5 Kanji lesson. |
+| 八 | eight | Removed | `numbers-1-10.html` | Removed on 2027-01-01 when Numbers 1 to 10 was made kanji-free. Reintroduce in a future N5 Kanji lesson. |
+| 九 | nine | Removed | `numbers-1-10.html` | Removed on 2027-01-01 when Numbers 1 to 10 was made kanji-free. Reintroduce in a future N5 Kanji lesson. |
+| 十 | ten | Removed | `numbers-1-10.html` | Removed on 2027-01-01 when Numbers 1 to 10 was made kanji-free. Reintroduce in a future N5 Kanji lesson. |
 
 ## Notes
 
-- **Numbers 1 to 10 (`numbers-1-10.html`)** reuses `一`, `二`, `三` from N5 Kanji — Part 1 and introduces the 7 remaining basic number kanji (`四`, `五`, `六`, `七`, `八`, `九`, `十`) in the same lesson with stroke order, readings, and writing practice.
+- Stroke path data for `四`, `五`, `六`, `七`, `八`, `九`, and `十` remains cached in `stroke-data.js` so it is ready whenever those kanji are reintroduced, but learners should **not** be quizzed on them until they are moved back into **Currently Taught Kanji**.
