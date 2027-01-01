@@ -5,7 +5,7 @@ This document records the permanent rules for designing quizzes in **KanjiCraft*
 ## 1. Syllabus Rule (Incremental Scope)
 
 - Every quiz covers **only** the portion of the website learned **after the previous quiz, up to this quiz**.
-  - **Quiz 1 (`quiz-1.html`):** Lessons 1–6 (Hiragana, Katakana, Dakuten, Handakuten, Yoon, Sokuon, Basic N5 Vocabulary — Lesson 1, N5 Kanji — Part 1, N5 Kanji-Related Vocabulary — Part 1, Numbers 1 to 10).
+  - **Quiz 1 (`quiz-1.html`):** Lessons 1–6 (Hiragana, Katakana, Dakuten, Handakuten, Yoon, Sokuon, Basic N5 Vocabulary — Part 1, N5 Kanji — Part 1, N5 Kanji-Related Vocabulary — Part 1, Numbers 1 to 10).
   - **Future Quiz 2:** Will start from Lesson 7 (everything after Quiz 1) up to Quiz 2.
 - Always check `TAUGHT_KANJI.md` and `TAUGHT_VOCABULARY.md` before building a quiz. **Never** include removed/deferred items (such as `四`–`十` from Numbers 1 to 10).
 

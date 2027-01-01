@@ -8,7 +8,7 @@
 |---|--------|------|-----------|------------------------|-------|
 | 1 | Hiragana & Katakana | `hiragana.html`, `katakana.html` | *(none)* | *(none)* | 0 |
 | 2 | Dakuten, Handakuten, Yoon, Sokuon | `dakuten.html`, `handakuten.html`, `yoon.html`, `sokuon.html` | *(none)* | *(none)* | 0 |
-| 3 | Basic N5 Vocabulary — Lesson 1 | `n5-basic-vocab.html` | *(none — kana only)* | *(none)* | 0 |
+| 3 | Basic N5 Vocabulary — Part 1 | `n5-basic-vocab.html` | *(none — kana only)* | *(none)* | 0 |
 | 4 | N5 Kanji — Part 1 | `n5-kanji-1.html` | 一, 二, 三, 人, 日 | 一, 二, 三, 人, 日 | 5 |
 | 5 | N5 Kanji-Related Vocabulary — Part 1 | `n5-vocab-1.html` | *(none — uses Lesson 4)* | 一, 二, 三, 人, 日 | 5 |
 | 6 | Numbers 1 to 10 | `numbers-1-10.html` | *(none — kana only)* | 一, 二, 三, 人, 日 | 5 |

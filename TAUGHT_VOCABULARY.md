@@ -8,14 +8,14 @@
 |---|--------|------|-----------|------------------|
 | 1 | Hiragana & Katakana | `hiragana.html`, `katakana.html` | 0 | 0 |
 | 2 | Dakuten, Handakuten, Yoon, Sokuon | `dakuten.html`, `handakuten.html`, `yoon.html`, `sokuon.html` | 0 *(illustrative examples only)* | 0 |
-| 3 | Basic N5 Vocabulary — Lesson 1 | `n5-basic-vocab.html` | 10 *(kana only)* | 10 |
+| 3 | Basic N5 Vocabulary — Part 1 | `n5-basic-vocab.html` | 10 *(kana only)* | 10 |
 | 4 | N5 Kanji — Part 1 | `n5-kanji-1.html` | 0 *(kanji lesson)* | 10 |
 | 5 | N5 Kanji-Related Vocabulary — Part 1 | `n5-vocab-1.html` | 13 | 23 |
 | 6 | Numbers 1 to 10 | `numbers-1-10.html` | 10 *(kana only)* | 33 |
 
 ## Currently Taught Vocabulary (33 total)
 
-### Lesson 3 — Basic N5 Vocabulary — Lesson 1 (`n5-basic-vocab.html`, 10 words, kana only)
+### Lesson 3 — Basic N5 Vocabulary — Part 1 (`n5-basic-vocab.html`, 10 words, kana only)
 
 | Word | Script | Romaji | Meaning | Status |
 |------|--------|--------|---------|--------|
