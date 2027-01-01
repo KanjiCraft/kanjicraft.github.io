@@ -59,7 +59,7 @@
       });
     });
 
-    // 2. Kanji meaning -> choose kanji
+    // 2. Kanji meaning -> choose kanji, AND optional Kanji reading -> choose romaji
     const kanjiItems = config.kanji || [];
     kanjiItems.forEach((item) => {
       bank.push({
@@ -72,6 +72,39 @@
         options: pickUniqueOptions(kanjiItems, item.kanji, (x) => x.kanji, 4),
         allowRomajiToggle: false,
         explain: `${item.kanji} means "${item.meaning}" (${item.reading})`,
+      });
+      if (item.reading) {
+        bank.push({
+          type: "kanji-reading",
+          category: "Kanji",
+          display: item.kanji,
+          say: item.say || item.kanji,
+          instruction: "Which reading (romaji) matches this kanji?",
+          correct: item.reading,
+          options: pickUniqueOptions(
+            kanjiItems,
+            item.reading,
+            (x) => x.reading,
+            4
+          ),
+          allowRomajiToggle: false,
+          explain: `${item.kanji} (${item.meaning}) = ${item.reading}`,
+        });
+      }
+    });
+
+    // 2b. Concept MCQs (e.g., Sokuon rules — never ask romaji of whole words)
+    (config.concepts || []).forEach((item) => {
+      bank.push({
+        type: "concept",
+        category: item.category || "Sound Rules",
+        display: item.display,
+        say: item.say || "",
+        instruction: item.instruction,
+        correct: item.correct,
+        options: shuffle(item.options),
+        allowRomajiToggle: false,
+        explain: item.explain || `${item.correct}`,
       });
     });
 
@@ -284,7 +317,7 @@
       instructionEl.textContent = q.instruction;
       displayEl.textContent = q.display;
       displayEl.className = "quiz-display jp";
-      if (q.type === "kanji") {
+      if (q.type === "kanji" || q.type === "concept") {
         displayEl.classList.add("meaning-prompt");
         displayEl.classList.remove("jp");
       } else if (q.display.length >= 2) {
@@ -301,8 +334,8 @@
         romajiBtn.classList.add("hidden");
       }
 
-      // Hide Listen button on kanji meaning prompts so audio doesn't give away the kanji
-      listenBtn.classList.toggle("hidden", q.type === "kanji");
+      // Hide Listen button on kanji meaning/reading prompts or silent concept questions so audio doesn't give away the answer
+      listenBtn.classList.toggle("hidden", q.type === "kanji" || q.type === "kanji-reading" || !q.say);
 
       feedbackEl.textContent = "";
       feedbackEl.className = "quiz-feedback-line";

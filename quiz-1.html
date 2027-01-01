@@ -139,28 +139,45 @@
             { kana: "ビャ", romaji: "bya" }, { kana: "ビュ", romaji: "byu" }, { kana: "ビョ", romaji: "byo" },
             { kana: "ピャ", romaji: "pya" }, { kana: "ピュ", romaji: "pyu" }, { kana: "ピョ", romaji: "pyo" }
           ]
+        }
+      ],
+      concepts: [
+        {
+          category: "Sokuon",
+          instruction: "Choose the correct answer:",
+          display: "Hiragana sokuon mark",
+          correct: "っ",
+          options: ["っ", "つ", "ん", "ゃ"],
+          explain: "The small っ marks a sokuon (double consonant pause) in hiragana."
         },
         {
           category: "Sokuon",
-          instruction: "Choose the correct romaji reading (watch the small っ / ッ double consonant):",
-          items: [
-            { kana: "きって", romaji: "kitte" },
-            { kana: "がっこう", romaji: "gakkou" },
-            { kana: "ざっし", romaji: "zasshi" },
-            { kana: "いっぱい", romaji: "ippai" },
-            { kana: "ちょっと", romaji: "chotto" },
-            { kana: "まって", romaji: "matte" },
-            { kana: "にっき", romaji: "nikki" },
-            { kana: "けっこん", romaji: "kekkon" },
-            { kana: "カップ", romaji: "kappu" },
-            { kana: "ベッド", romaji: "beddo" },
-            { kana: "バッグ", romaji: "baggu" },
-            { kana: "キッチン", romaji: "kitchin" },
-            { kana: "ロケット", romaji: "roketto" },
-            { kana: "チケット", romaji: "chiketto" },
-            { kana: "サッカー", romaji: "sakkaa" },
-            { kana: "レッスン", romaji: "ressun" }
-          ]
+          instruction: "Choose the correct answer:",
+          display: "Katakana sokuon mark",
+          correct: "ッ",
+          options: ["ッ", "ツ", "ン", "ャ"],
+          explain: "The small ッ marks a sokuon (double consonant pause) in katakana."
+        },
+        {
+          category: "Sokuon",
+          instruction: "Choose the correct answer:",
+          display: "What does a small っ or ッ do?",
+          correct: "Doubles the next consonant (1-beat pause)",
+          options: [
+            "Doubles the next consonant (1-beat pause)",
+            "Turns the sound into a P-sound",
+            "Makes a vowel longer",
+            "Adds a final 'n' sound"
+          ],
+          explain: "Sokuon (っ / ッ) creates a brief one-beat pause that doubles the following consonant."
+        },
+        {
+          category: "Sokuon",
+          instruction: "Choose the correct answer:",
+          display: "Before which sound is sokuon written 'tch'?",
+          correct: "ch",
+          options: ["ch", "k", "p", "s"],
+          explain: "In romaji, a double consonant before 'ch' is written 'tch' (e.g., kitchin)."
         }
       ],
       kanji: [

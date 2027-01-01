@@ -20,10 +20,13 @@ This document records the permanent rules for designing quizzes in **KanjiCraft*
 
 | Category | Prompt Shown | Options (MCQ) | Romaji Toggle? |
 |----------|--------------|---------------|----------------|
-| **Kana** (Hiragana, Katakana, Dakuten, Handakuten, Yoon) | Japanese character / syllable | 4 **romaji** choices | **No** (never show romaji before answering) |
-| **Sokuon** | Kana-only word with small `っ` / `ッ` | 4 **romaji** choices (testing double consonant reading) | **No** (never show romaji before answering) |
-| **Kanji** | English meaning (e.g., *"Which of the following kanji means **person**?"*) | 4 **kanji** choices (from taught kanji only) | **No** |
+| **Kana** (Hiragana, Katakana, Dakuten, Handakuten, Yoon) | Single character / syllable | 4 **romaji** choices | **No** (button hidden) |
+| **Sokuon** | Rule / mark question (never ask romaji of a whole word) | 4 MCQ choices | **No** (button hidden) |
+| **Kanji** | Meaning → choose kanji, OR Kanji → choose reading (romaji) | 4 **kanji** or **reading** choices (taught kanji only) | **No** (button hidden) |
 | **Vocabulary & Numbers** | Japanese word (shown in **kanji form** if taught in that form, otherwise kana) | 4 **English meaning** choices | **Yes** — optional *"Show Romaji"* button, **hidden by default**, resets each question |
+
+- **Strict romaji rule:** Never ask for the romaji of a whole word. Romaji answers are allowed **only** for single characters, 2-character syllables (Yoon), and single kanji readings.
+- **UI rule:** When a question does not allow romaji viewing, the **Show Romaji** button must be completely hidden (not just disabled).
 
 ## 4. Technical Reuse
 

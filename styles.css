@@ -1179,6 +1179,10 @@ body {
   box-shadow: var(--shadow);
 }
 
+.hidden {
+  display: none !important;
+}
+
 .quiz-panel.hidden {
   display: none;
 }
