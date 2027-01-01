@@ -5,6 +5,7 @@ Before creating or editing any lesson, example sentence, or quiz in this reposit
 1. **Read the curriculum trackers first:**
    - `TAUGHT_KANJI.md` — exact list of kanji taught up to each lesson (plus removed/deferred kanji).
    - `TAUGHT_VOCABULARY.md` — exact list of vocabulary taught up to each lesson (plus removed words).
+   - `QUIZ_DESIGN.md` — permanent rules for quiz syllabus scope, MCQ formats, and optional romaji toggles.
 2. **Respect what the learner knows:**
    - Do **not** use any kanji in a lesson unless it is listed in `TAUGHT_KANJI.md` at or before that lesson's sequence number.
    - Quizzes for Lesson N may **only** test kanji and vocabulary taught up to Lesson N (never later lessons or removed items).
