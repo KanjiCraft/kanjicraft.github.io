@@ -128,7 +128,7 @@
 
   function setupPracticeModal() {
     const buttons = document.querySelectorAll(
-      ".practice-btn[data-group], .practice-btn[data-writing]"
+      ".practice-btn[data-group], .practice-btn[data-writing], .practice-btn[data-single-kana]"
     );
     if (!buttons.length) return;
 
@@ -168,6 +168,7 @@
     const canvas = backdrop.querySelector("canvas");
     const ctx = canvas.getContext("2d");
     const guideBtn = backdrop.querySelector('[data-action="guide"]');
+    const nextBtn = backdrop.querySelector('[data-action="next"]');
     const titleEl = backdrop.querySelector(".modal-title");
 
     function applyCanvasStyle() {
@@ -286,6 +287,8 @@
       items = groupItems;
       titleEl.textContent = groupName ? `Practice: ${groupName}` : "Practice Writing";
       tabsEl.classList.toggle("centered", items.length <= 6);
+      tabsEl.style.display = items.length === 1 ? "none" : "flex";
+      if (nextBtn) nextBtn.style.display = items.length === 1 ? "none" : "inline-flex";
       tabsEl.innerHTML = "";
       items.forEach((item, idx) => {
         const tab = document.createElement("button");
@@ -358,6 +361,17 @@
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
+        const single = (btn.getAttribute("data-single-kana") || "").trim();
+        if (single && single.length <= 2) {
+          const singleCard = btn.closest(".kana-stroke-card, .sound-card");
+          const romaji =
+            btn.getAttribute("data-single-romaji") ||
+            singleCard?.querySelector(".kana-romaji, .sound-romaji")?.textContent.trim() ||
+            "";
+          openGroup(single, [{ kana: single, romaji }]);
+          return;
+        }
+
         const groupName = btn.getAttribute("data-group-name") || "";
         const card = btn.closest(".kana-group-card");
         if (!card) return;
