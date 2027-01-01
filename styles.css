@@ -567,15 +567,7 @@ body {
 }
 
 .canvas-wrap.wide .canvas-guide-text {
-  font-size: 5rem;
-}
-
-.canvas-wrap.wide .canvas-guide-text.len-2 {
-  font-size: 7.5rem;
-}
-
-.canvas-wrap.wide .canvas-guide-text.len-3 {
-  font-size: 6rem;
+  font-size: clamp(4.8rem, 22vw, 7.5rem);
 }
 
 .canvas-wrap canvas {

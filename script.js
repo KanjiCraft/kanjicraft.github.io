@@ -236,8 +236,6 @@
         if (showGuide) {
           const span = document.createElement("span");
           span.className = "canvas-guide-text jp";
-          if (kana.length === 2) span.classList.add("len-2");
-          else if (kana.length === 3) span.classList.add("len-3");
           span.textContent = kana;
           guideEl.appendChild(span);
         }
@@ -277,8 +275,6 @@
       ];
       if (strokeCount) {
         parts.push(strokeCount === 1 ? "1 stroke" : `${strokeCount} strokes`);
-      } else if (item.meaning) {
-        parts.push(item.meaning);
       }
       metaEl.innerHTML = parts.filter(Boolean).join(" &middot; ");
 
@@ -370,18 +366,16 @@
         const resolvedName =
           groupName || (headingEl ? headingEl.childNodes[0].textContent.trim() : "");
 
+        // Only include single characters or 2-character syllables (never whole words)
         const groupItems = Array.from(
-          card.querySelectorAll(
-            ".kana-stroke-card[data-kana], .sound-card[data-kana], .example-card[data-kana], .vocab-card[data-kana]"
-          )
-        ).map((el) => ({
-          kana: el.getAttribute("data-kana"),
-          romaji:
-            el.querySelector(".kana-romaji, .sound-romaji, .example-romaji, .vocab-reading")?.textContent.trim() ||
-            "",
-          meaning:
-            el.querySelector(".example-meaning, .vocab-meaning")?.textContent.trim() || "",
-        }));
+          card.querySelectorAll(".kana-stroke-card[data-kana], .sound-card[data-kana]")
+        )
+          .map((el) => ({
+            kana: (el.getAttribute("data-kana") || "").trim(),
+            romaji:
+              el.querySelector(".kana-romaji, .sound-romaji")?.textContent.trim() || "",
+          }))
+          .filter((item) => item.kana.length > 0 && item.kana.length <= 2);
 
         if (groupItems.length) {
           openGroup(resolvedName, groupItems);
